@@ -11,7 +11,7 @@ class DashboardEmptyView extends StatelessWidget {
       child: Column(
         mainAxisSize: MainAxisSize.min,
         children: [
-          Icon(Icons.inbox_outlined, size: 96, color: AppColors.muted),
+          Icon(Icons.self_improvement_outlined, size: 96, color: AppColors.primary),
           SizedBox(height: 16),
           Text(
             AppStrings.noHabitsYet,

@@ -44,8 +44,8 @@ class _DashboardScreenState extends State<DashboardScreen> {
             builder: (_) =>
                 BlocProvider.value(value: _bloc, child: const SortSheet()),
           ),
-          backgroundColor: AppColors.dark,
-          child: const Icon(Icons.filter_list, color: AppColors.white),
+          backgroundColor: AppColors.primary,
+          child: const Icon(Icons.filter_alt, color: AppColors.white),
         ),
         bottomNavigationBar: SafeArea(
           child: Padding(
