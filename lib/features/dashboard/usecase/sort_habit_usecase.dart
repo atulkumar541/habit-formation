@@ -13,8 +13,8 @@ class SortHabitUseCase {
 
     return switch (order) {
       SortOrder.createdDate =>
-        habits..sort((a, b) => a.createdDate.compareTo(b.createdDate)),
-      SortOrder.name => habits..sort((a, b) => b.name.compareTo(a.name)),
+        habits..sort((a, b) => b.createdDate.compareTo(a.createdDate)),
+      SortOrder.name => habits..sort((a, b) => a.name.compareTo(b.name)),
     };
   }
 }

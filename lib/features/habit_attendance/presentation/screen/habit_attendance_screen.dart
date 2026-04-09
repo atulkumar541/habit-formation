@@ -97,9 +97,7 @@ class HabitAttendanceScreen extends StatelessWidget {
                                   : Icons.check_circle_outline,
                             ),
                             label: Text(
-                              state.isTodayMarked
-                                  ? AppStrings.alreadyAccomplished
-                                  : AppStrings.accomplishToday,
+                              AppStrings.accomplishToday,
                               style: const TextStyle(
                                 fontSize: 15,
                                 fontWeight: FontWeight.w700,

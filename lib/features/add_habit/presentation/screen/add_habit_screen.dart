@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import 'package:go_router/go_router.dart';
 import 'package:habittracker/core/di/injection.dart';
-import 'package:habittracker/core/router/app_router.dart';
 import 'package:habittracker/core/theme/app_colors.dart';
 import 'package:habittracker/features/add_habit/presentation/bloc/add_habit_bloc.dart';
 import 'package:habittracker/features/add_habit/presentation/bloc/add_habit_event.dart';
@@ -49,6 +48,7 @@ class AddHabitScreen extends StatelessWidget {
   }
 
   Future<void> _pickFromDate(BuildContext context) async {
+    final bloc = context.read<AddHabitBloc>();
     final now = DateTime.now();
     final picked = await showDatePicker(
       context: context,
@@ -57,10 +57,11 @@ class AddHabitScreen extends StatelessWidget {
       lastDate: DateTime(2100),
     );
     if (picked == null) return;
-    context.read<AddHabitBloc>().add(SelectFromDate(picked));
+    bloc.add(SelectFromDate(picked));
   }
 
   Future<void> _pickToDate(BuildContext context, AddHabitState state) async {
+    final bloc = context.read<AddHabitBloc>();
     final from = state.fromDate!;
     final picked = await showDatePicker(
       context: context,
@@ -69,7 +70,7 @@ class AddHabitScreen extends StatelessWidget {
       lastDate: DateTime(2100),
     );
     if (picked == null) return;
-    context.read<AddHabitBloc>().add(SelectToDate(picked));
+    bloc.add(SelectToDate(picked));
   }
 
   @override
@@ -207,7 +208,7 @@ class _FieldTile extends StatelessWidget {
         decoration: BoxDecoration(
           color: enabled
               ? AppColors.cardLight
-              : AppColors.cardLight.withOpacity(0.4),
+              : AppColors.cardLight.withValues(alpha: 0.4),
           borderRadius: BorderRadius.circular(16),
         ),
         child: Row(

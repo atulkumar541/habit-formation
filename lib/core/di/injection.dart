@@ -34,22 +34,25 @@ Future<void> configureDependencies() async {
     () => GetLastAttendanceUseCase(getIt<AttendanceRepository>()),
   );
   getIt.registerLazySingleton<GetDashboardUseCase>(
-        () => GetDashboardUseCase(getIt<HabitRepository>()),
+    () => GetDashboardUseCase(getIt<HabitRepository>()),
   );
   getIt.registerLazySingleton<SortHabitUseCase>(
-        () => SortHabitUseCase(getIt<HabitRepository>()),
+    () => SortHabitUseCase(getIt<HabitRepository>()),
   );
   getIt.registerLazySingleton<GetHabitAttendanceUseCase>(
-        () => GetHabitAttendanceUseCase(getIt<AttendanceRepository>(), getIt<HabitRepository>()),
+    () => GetHabitAttendanceUseCase(
+      getIt<AttendanceRepository>(),
+      getIt<HabitRepository>(),
+    ),
   );
   getIt.registerLazySingleton<AddHabitUseCase>(
-        () => AddHabitUseCase(getIt<HabitRepository>()),
+    () => AddHabitUseCase(getIt<HabitRepository>()),
   );
   getIt.registerLazySingleton<PutAttendanceUseCase>(
-        () => PutAttendanceUseCase(getIt<AttendanceRepository>()),
+    () => PutAttendanceUseCase(getIt<AttendanceRepository>()),
   );
   getIt.registerLazySingleton<GetHabitNameUseCase>(
-        () => GetHabitNameUseCase(getIt<HabitRepository>()),
+    () => GetHabitNameUseCase(getIt<HabitRepository>()),
   );
 
   // Blocs
@@ -58,12 +61,15 @@ Future<void> configureDependencies() async {
   );
 
   getIt.registerLazySingleton<DashboardBloc>(
-        () => DashboardBloc(getIt<GetDashboardUseCase>(), getIt<SortHabitUseCase>()),
+    () => DashboardBloc(getIt<GetDashboardUseCase>()),
   );
   getIt.registerFactory<AddHabitBloc>(
-        () => AddHabitBloc(getIt<AddHabitUseCase>()),
+    () => AddHabitBloc(getIt<AddHabitUseCase>()),
   );
   getIt.registerFactory<HabitAttendanceBloc>(
-        () => HabitAttendanceBloc(getIt<GetHabitAttendanceUseCase>(), getIt<PutAttendanceUseCase>()),
+    () => HabitAttendanceBloc(
+      getIt<GetHabitAttendanceUseCase>(),
+      getIt<PutAttendanceUseCase>(),
+    ),
   );
 }

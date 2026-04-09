@@ -12,8 +12,6 @@ abstract class AppTheme {
       brightness: Brightness.light,
       surface: AppColors.screenBg,
       onSurface: AppColors.dark,
-      background: AppColors.screenBg,
-      onBackground: AppColors.dark,
     ),
 
     appBarTheme: const AppBarTheme(

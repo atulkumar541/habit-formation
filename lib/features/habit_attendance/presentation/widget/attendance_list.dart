@@ -31,18 +31,21 @@ class AttendanceList extends StatelessWidget {
             ),
             child: Row(
               children: [
-                Icon(
+                Text(
                   future
-                      ? Icons.check_circle_outline
+                      ? "Upcoming"
                       : attended
-                          ? Icons.check_circle
-                          : Icons.cancel,
-                  size: 20,
-                  color: future
-                      ? Colors.grey
-                      : attended
-                          ? Colors.green
-                          : Colors.redAccent,
+                      ? "Present"
+                      : "Absent",
+                  style: TextStyle(
+                    fontSize: 14,
+                    fontWeight: FontWeight.w600,
+                    color: future
+                        ? Colors.grey
+                        : attended
+                        ? Colors.green
+                        : Colors.redAccent,
+                  ),
                 ),
                 const SizedBox(width: 12),
                 Text(
