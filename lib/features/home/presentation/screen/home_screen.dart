@@ -13,8 +13,40 @@ import 'package:habittracker/features/home/presentation/bloc/home_state.dart';
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
+  String _getOrdinalSuffix(int day) {
+    if (day >= 11 && day <= 13) return 'th';
+    switch (day % 10) {
+      case 1:
+        return 'st';
+      case 2:
+        return 'nd';
+      case 3:
+        return 'rd';
+      default:
+        return 'th';
+    }
+  }
+
   String _formatLastSync(DateTime dt) {
-    return '${dt.day}/${dt.month}/${dt.year} ${dt.hour}:${dt.minute.toString().padLeft(2, '0')}';
+    final months = [
+      'Jan',
+      'Feb',
+      'Mar',
+      'Apr',
+      'May',
+      'Jun',
+      'Jul',
+      'Aug',
+      'Sep',
+      'Oct',
+      'Nov',
+      'Dec',
+    ];
+    final day = dt.day;
+    final month = months[dt.month - 1];
+    final year = dt.year;
+    final suffix = _getOrdinalSuffix(day);
+    return '$day$suffix $month $year';
   }
 
   @override
@@ -37,7 +69,7 @@ class HomeScreen extends StatelessWidget {
                 Lottie.asset(
                   'assets/lottie/home.json',
                   width: double.infinity,
-                  height: 220,
+                  height: 250,
                   fit: BoxFit.contain,
                   repeat: true,
                 ),
@@ -91,7 +123,7 @@ class HomeScreen extends StatelessWidget {
                               Text(
                                 _formatLastSync(lastSync),
                                 style: const TextStyle(
-                                  fontSize: 28,
+                                  fontSize: 22,
                                   fontWeight: FontWeight.w900,
                                   color: AppColors.dark,
                                 ),
